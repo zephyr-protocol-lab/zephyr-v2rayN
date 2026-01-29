@@ -270,6 +270,7 @@ public static class ConfigHandler
             EConfigType.TUIC => await AddTuicServer(config, item),
             EConfigType.WireGuard => await AddWireguardServer(config, item),
             EConfigType.Anytls => await AddAnytlsServer(config, item),
+            EConfigType.ZEPHYR => await AddZephyrServer(config, item),
             _ => -1,
         };
         return ret;
@@ -984,6 +985,45 @@ public static class ConfigHandler
     }
 
     /// <summary>
+    /// Add or edit a ZEPHYR server
+    /// Validates and processes ZEPHYR-specific settings (similar to VLESS)
+    /// </summary>
+    /// <param name="config">Current configuration</param>
+    /// <param name="profileItem">ZEPHYR profile to add</param>
+    /// <param name="toFile">Whether to save to file</param>
+    /// <returns>0 if successful, -1 if failed</returns>
+    public static async Task<int> AddZephyrServer(Config config, ProfileItem profileItem, bool toFile = true)
+    {
+        profileItem.ConfigType = EConfigType.ZEPHYR;
+
+        profileItem.Address = profileItem.Address.TrimEx();
+        profileItem.Id = profileItem.Id.TrimEx();
+        profileItem.Security = profileItem.Security.TrimEx();
+        profileItem.Network = profileItem.Network.TrimEx();
+        profileItem.HeaderType = profileItem.HeaderType.TrimEx();
+        profileItem.RequestHost = profileItem.RequestHost.TrimEx();
+        profileItem.Path = profileItem.Path.TrimEx();
+        profileItem.StreamSecurity = profileItem.StreamSecurity.TrimEx();
+
+        if (!Global.Flows.Contains(profileItem.Flow))
+        {
+            profileItem.Flow = Global.Flows.First();
+        }
+        if (profileItem.Id.IsNullOrEmpty())
+        {
+            return -1;
+        }
+        if (profileItem.Security.IsNullOrEmpty())
+        {
+            profileItem.Security = Global.None;
+        }
+
+        await AddServerCommon(config, profileItem, toFile);
+
+        return 0;
+    }
+
+    /// <summary>
     /// Remove duplicate servers from a subscription
     /// Compares servers based on their properties rather than just names
     /// </summary>
@@ -1388,6 +1428,7 @@ public static class ConfigHandler
                 EConfigType.TUIC => await AddTuicServer(config, profileItem, false),
                 EConfigType.WireGuard => await AddWireguardServer(config, profileItem, false),
                 EConfigType.Anytls => await AddAnytlsServer(config, profileItem, false),
+                EConfigType.ZEPHYR => await AddZephyrServer(config, profileItem, false),
                 _ => -1,
             };
 

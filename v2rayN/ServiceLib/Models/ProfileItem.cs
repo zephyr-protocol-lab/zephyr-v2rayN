@@ -89,6 +89,7 @@ public class ProfileItem : ReactiveObject
                 break;
 
             case EConfigType.VLESS:
+            case EConfigType.ZEPHYR:
                 if (Id.IsNullOrEmpty() || (!Utils.IsGuidByParse(Id) && Id.Length > 30))
                 {
                     return false;
@@ -115,7 +116,7 @@ public class ProfileItem : ReactiveObject
                 break;
         }
 
-        if ((ConfigType is EConfigType.VLESS or EConfigType.Trojan)
+        if ((ConfigType is EConfigType.VLESS or EConfigType.Trojan or EConfigType.ZEPHYR)
             && StreamSecurity == Global.StreamSecurityReality
             && PublicKey.IsNullOrEmpty())
         {
