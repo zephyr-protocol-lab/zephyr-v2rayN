@@ -56,6 +56,7 @@ public partial class AddServerWindow : WindowBase<AddServerViewModel>
                 break;
 
             case EConfigType.VLESS:
+            case EConfigType.ZEPHYR:
                 gridVLESS.IsVisible = true;
                 lstStreamSecurity.Add(Global.StreamSecurityReality);
                 cmbFlow5.ItemsSource = Global.Flows;
@@ -138,6 +139,7 @@ public partial class AddServerWindow : WindowBase<AddServerViewModel>
                     break;
 
                 case EConfigType.VLESS:
+                case EConfigType.ZEPHYR:
                     this.Bind(ViewModel, vm => vm.SelectedSource.Id, v => v.txtId5.Text).DisposeWith(disposables);
                     this.Bind(ViewModel, vm => vm.SelectedSource.Flow, v => v.cmbFlow5.SelectedValue).DisposeWith(disposables);
                     this.Bind(ViewModel, vm => vm.SelectedSource.Security, v => v.txtSecurity5.Text).DisposeWith(disposables);
